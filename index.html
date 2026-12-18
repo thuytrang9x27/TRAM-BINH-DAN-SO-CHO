@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trạm Chợ Dân Sinh – Xử lý chuyển khoản & Tạo QR an toàn</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #f0f6ff;
+      color: #0f172a;
+      font-size: 18px;
+    }
+    .tab-active {
+      background-color: #0b4f9c;
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(11, 79, 156, 0.28);
+    }
+    .step-badge {
+      min-width: 2.25rem;
+      height: 2.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-sky-700 text-white py-6 px-4 shadow-lg">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-block bg-yellow-400 text-blue-950 font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full mb-2">
+        TRẠM BÌNH DÂN HỌC VỤ SỐ 360° • ĐIỂM CHẠM CHỢ DÂN SINH
+      </div>
+      <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight">
+        🏪 CẨM NANG CHUYỂN KHOẢN AN TOÀN
+      </h1>
+      <p class="mt-2 text-blue-100 text-base md:text-xl font-medium">
+        Xử lý nhanh khi đã trừ tiền mà người bán chưa nhận được &amp; Cách tạo mã QR chuẩn
+      </p>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 mt-6 space-y-6">
+
+    <!-- Thanh điều hướng 3 mục -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 bg-white p-2 rounded-2xl shadow-md">
+      <button type="button" id="btnTabIssue" onclick="switchTab('issue')"
+        class="tab-active py-3.5 px-3 rounded-xl font-extrabold text-base md:text-lg transition">
+        ⚠️ Chưa nhận được tiền
+      </button>
+      <button type="button" id="btnTabQr" onclick="switchTab('qr')"
+        class="py-3.5 px-3 rounded-xl font-extrabold text-base md:text-lg text-slate-800 hover:bg-blue-50 transition">
+        📱 Tạo mã QR an toàn
+      </button>
+      <button type="button" id="btnTabScam" onclick="switchTab('scam')"
+        class="py-3.5 px-3 rounded-xl font-extrabold text-base md:text-lg text-slate-800 hover:bg-blue-50 transition">
+        🛡️ Né 3 chiêu lừa đảo
+      </button>
+    </div>
+
+    <!-- MỤC 1: XỬ LÝ KHI ĐÃ CHUYỂN KHOẢN NHƯNG CHƯA NHẬN ĐƯỢC TIỀN -->
+    <section id="sectionIssue" class="space-y-5">
+      <!-- Quy tắc 3 đúng -->
+      <div class="bg-red-50 border-2 border-red-400 rounded-3xl p-5 md:p-6 shadow-sm">
+        <div class="flex items-start justify-between gap-3">
+          <h2 class="text-xl md:text-2xl font-extrabold text-red-800">
+            🚨 QUY TẮC “3 ĐÚNG” TRƯỚC KHI GIAO HÀNG
+          </h2>
+          <button type="button" onclick="speakSection('issue')"
+            class="shrink-0 bg-red-700 hover:bg-red-800 text-white font-bold px-3.5 py-2 rounded-xl text-sm shadow">
+            🔊 Nghe đọc
+          </button>
+        </div>
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="bg-white rounded-2xl p-4 border border-red-200">
+            <div class="font-extrabold text-red-700 text-lg">1. KHÔNG tin ảnh bill</div>
+            <p class="text-slate-700 text-base mt-1">Ảnh chụp màn hình rất dễ làm giả. Chỉ nhìn vào <strong>điện thoại của mình</strong>.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-red-200">
+            <div class="font-extrabold text-red-700 text-lg">2. CHỜ báo số dư</div>
+            <p class="text-slate-700 text-base mt-1">Chỉ giao hàng khi app ngân hàng báo <strong>đã cộng tiền</strong> hoặc nghe loa báo chuyển khoản.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-red-200">
+            <div class="font-extrabold text-red-700 text-lg">3. CHỤP lưu đối chiếu</div>
+            <p class="text-slate-700 text-base mt-1">Nếu khách báo đã trừ tiền mà mình chưa thấy, hãy chụp lại <strong>lịch sử giao dịch</strong> hai bên.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 bước đối chiếu ngay tại quầy -->
+      <div class="bg-white rounded-3xl p-5 md:p-7 shadow-lg border border-slate-200 space-y-4">
+        <h3 class="text-xl md:text-2xl font-extrabold text-blue-900">
+          ✅ 4 bước xử lý ngay khi khách báo “Đã trừ tiền”
+        </h3>
+
+        <div class="space-y-3.5">
+          <div class="flex gap-3.5 items-start bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <span class="step-badge bg-blue-700 text-white">1</span>
+            <div>
+              <div class="font-extrabold text-lg text-slate-900">Mở Lịch sử giao dịch (không xem ảnh chụp)</div>
+              <p class="text-slate-700 text-base mt-1">Đề nghị người mua mở trực tiếp app ngân hàng và bấm vào mục <strong>Lịch sử giao dịch</strong> để kiểm tra trạng thái là <em>“Thành công”</em> hay <em>“Đang xử lý”</em>.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3.5 items-start bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <span class="step-badge bg-blue-700 text-white">2</span>
+            <div>
+              <div class="font-extrabold text-lg text-slate-900">Đối chiếu 4 thông tin bắt buộc</div>
+              <p class="text-slate-700 text-base mt-1">Kiểm tra khớp hoàn toàn: <strong>Tên người nhận</strong> • <strong>4 số cuối tài khoản</strong> • <strong>Số tiền</strong> • <strong>Thời gian / Mã giao dịch</strong>.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3.5 items-start bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <span class="step-badge bg-blue-700 text-white">3</span>
+            <div>
+              <div class="font-extrabold text-lg text-slate-900">Kiểm tra Chuyển nhanh 24/7 hay Chuyển thường</div>
+              <p class="text-slate-700 text-base mt-1">Nếu chọn nhầm <strong>Chuyển thường</strong> hoặc giờ cao điểm/mạng yếu, tiền có thể về chậm (từ vài phút đến sáng ngày làm việc kế tiếp). Người bán nên ghi lại số điện thoại khách để đối soát sau.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-3.5 items-start bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <span class="step-badge bg-blue-700 text-white">4</span>
+            <div>
+              <div class="font-extrabold text-lg text-slate-900">Gọi đúng tổng đài chính thức của ngân hàng</div>
+              <p class="text-slate-700 text-base mt-1">Người chuyển tiền gọi trực tiếp số tổng đài in trên <strong>mặt sau thẻ ATM</strong> hoặc trong mục <strong>Hỗ trợ</strong> của app ngân hàng để yêu cầu tra soát. <strong>Tuyệt đối không</strong> tìm số lạ trên mạng hay bấm link hỗ trợ qua Zalo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng kiểm nhanh (Checklist tương tác) -->
+      <div class="bg-blue-50 rounded-3xl p-5 md:p-6 border-2 border-blue-200 space-y-3">
+        <h3 class="text-xl font-extrabold text-blue-900">📝 Bảng tick kiểm tra nhanh tại quầy</h3>
+        <label class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-blue-100 cursor-pointer">
+          <input type="checkbox" class="w-6 h-6 accent-blue-700" onchange="updateChecklist()" />
+          <span class="font-semibold text-base md:text-lg">Đã kiểm tra đúng Tên &amp; 4 số cuối tài khoản người bán</span>
+        </label>
+        <label class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-blue-100 cursor-pointer">
+          <input type="checkbox" class="w-6 h-6 accent-blue-700" onchange="updateChecklist()" />
+          <span class="font-semibold text-base md:text-lg">Đã kiểm tra đúng Số tiền và trạng thái “Thành công”</span>
+        </label>
+        <label class="flex items-center gap-3 bg-white p-3.5 rounded-xl border border-blue-100 cursor-pointer">
+          <input type="checkbox" class="w-6 h-6 accent-blue-700" onchange="updateChecklist()" />
+          <span class="font-semibold text-base md:text-lg">Điện thoại người bán đã báo cộng tiền (hoặc đã lưu SĐT khách đối soát)</span>
+        </label>
+        <div id="checklistStatus" class="text-center font-extrabold text-base text-blue-900 pt-1">
+          Tiến độ kiểm tra: 0 / 3 bước
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC 2: TẠO & BẢO VỆ MÃ QR NHẬN TIỀN CHUẨN -->
+    <section id="sectionQr" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl p-5 md:p-7 shadow-lg border-2 border-emerald-300 space-y-5">
+        <div class="flex items-start justify-between gap-3">
+          <h2 class="text-xl md:text-2xl font-extrabold text-emerald-800">
+            📱 Cách tạo mã QR nhận tiền chuẩn (VietQR)
+          </h2>
+          <button type="button" onclick="speakSection('qr')"
+            class="shrink-0 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-3.5 py-2 rounded-xl text-sm shadow">
+            🔊 Nghe đọc
+          </button>
+        </div>
+
+        <ol class="space-y-3.5 text-base md:text-lg">
+          <li class="flex gap-3 items-start bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+            <span class="step-badge bg-emerald-700 text-white">1</span>
+            <span>Mở ứng dụng ngân hàng chính chủ (Agribank, Vietcombank, BIDV, VietinBank, MB, Techcombank...).</span>
+          </li>
+          <li class="flex gap-3 items-start bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+            <span class="step-badge bg-emerald-700 text-white">2</span>
+            <span>Bấm vào mục <strong>“Mã QR của tôi”</strong> hoặc <strong>“Nhận tiền”</strong> trên màn hình chính.</span>
+          </li>
+          <li class="flex gap-3 items-start bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+            <span class="step-badge bg-emerald-700 text-white">3</span>
+            <span>Chọn <strong>Tải ảnh về máy</strong> (chụp/in rõ nét), nhớ <strong>ghi to họ tên chủ sạp</strong> ngay bên dưới mã QR để khách dễ đối chiếu.</span>
+          </li>
+          <li class="flex gap-3 items-start bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+            <span class="step-badge bg-emerald-700 text-white">4</span>
+            <span><strong>Ép plastic hoặc bỏ khung mica cứng</strong> đặt ngay trước tầm mắt người bán để tránh bị kẻ gian dán đè mã QR giả.</span>
+          </li>
+        </ol>
+
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-2xl">
+          <div class="font-extrabold text-amber-900 text-lg">💡 Mẹo kiểm tra đầu ngày cho cô/bác bán hàng</div>
+          <p class="text-slate-800 text-base mt-1">
+            Mỗi sáng mở sạp, hãy <strong>liếc kiểm tra lại mã QR</strong> xem có miếng dán lạ nào đè lên không, hoặc thử dùng camera điện thoại quét xem có hiện đúng tên mình không.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MỤC 3: NHẬN DIỆN 3 CHIÊU LỪA ĐẢO MỚI Ở CHỢ -->
+    <section id="sectionScam" class="hidden space-y-4">
+      <div class="bg-white rounded-3xl p-5 md:p-7 shadow-lg border-2 border-amber-300 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <h2 class="text-xl md:text-2xl font-extrabold text-amber-900">
+            🛡️ 3 chiêu lừa đảo thường gặp ở chợ dân sinh
+          </h2>
+          <button type="button" onclick="speakSection('scam')"
+            class="shrink-0 bg-amber-600 hover:bg-amber-700 text-white font-bold px-3.5 py-2 rounded-xl text-sm shadow">
+            🔊 Nghe đọc
+          </button>
+        </div>
+
+        <div class="space-y-3.5">
+          <div class="bg-red-50 border-2 border-red-200 rounded-2xl p-4">
+            <div class="font-extrabold text-red-800 text-lg">1. Giả vờ chuyển nhầm tiền dư rồi xin lại tiền mặt</div>
+            <p class="text-slate-800 text-base mt-1">Khách nói lỡ bấm dư số 0 (ví dụ mua 50.000đ chuyển 500.000đ), đưa ảnh bill giả rồi giục trả lại 450.000đ tiền mặt. <strong>Cách xử lý:</strong> Chưa thấy tiền cộng thật trong tài khoản thì tuyệt đối không đưa tiền mặt.</p>
+          </div>
+
+          <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-4">
+            <div class="font-extrabold text-orange-900 text-lg">2. Dán đè mã QR giả lên bảng quầy</div>
+            <p class="text-slate-800 text-base mt-1">Kẻ gian lén dán miếng giấy mã QR của chúng chồng lên mã QR của chủ sạp khiến tiền của khách chạy vào tài khoản người lạ. <strong>Cách xử lý:</strong> Dùng khung mica, kiểm tra mã mỗi sáng và đối chiếu tên người nhận.</p>
+          </div>
+
+          <div class="bg-yellow-50 border-2 border-yellow-300 rounded-2xl p-4">
+            <div class="font-extrabold text-yellow-900 text-lg">3. Gửi đường link “Nhận hoàn tiền / Xác minh giao dịch”</div>
+            <p class="text-slate-800 text-base mt-1">Đối tượng gửi tin nhắn kèm link lạ bảo bấm vào để nhận lại tiền bị treo hoặc mở khóa tài khoản. <strong>Cách xử lý:</strong> Tuyệt đối không bấm vào link lạ và không đọc mã OTP cho bất kỳ ai.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nút dừng đọc & nhắc kết nối -->
+    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+      <button type="button" onclick="stopSpeak()"
+        class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold py-3.5 px-5 rounded-2xl text-base transition">
+        ⏹️ Dừng giọng đọc
+      </button>
+      <a href="https://thuytrang2794-syber.github.io/HOC-LIEU-1-PHUT---SANDBOX/" target="_blank" rel="noopener noreferrer"
+        class="flex-1 text-center bg-blue-700 hover:bg-blue-800 text-white font-extrabold py-3.5 px-5 rounded-2xl text-base shadow transition">
+        📚 Mở Học liệu 1 phút &amp; Sandbox
+      </a>
+    </div>
+
+    <footer class="text-center text-sm text-slate-600 pt-2">
+      Mô hình <strong>Trạm Bình dân học vụ số 360°</strong> • Trường Tiểu học Cây Gáo B (Đồng Nai)
+    </footer>
+  </main>
+
+  <script>
+    function switchTab(tab) {
+      stopSpeak();
+      const map = {
+        issue: ['sectionIssue', 'btnTabIssue'],
+        qr: ['sectionQr', 'btnTabQr'],
+        scam: ['sectionScam', 'btnTabScam']
+      };
+      Object.keys(map).forEach(k => {
+        const sec = document.getElementById(map[k][0]);
+        const btn = document.getElementById(map[k][1]);
+        if (k === tab) {
+          sec.classList.remove('hidden');
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-slate-800');
+        } else {
+          sec.classList.add('hidden');
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-slate-800');
+        }
+      });
+    }
+
+    function updateChecklist() {
+      const checks = document.querySelectorAll('#sectionIssue input[type="checkbox"]');
+      let done = 0;
+      checks.forEach(c => { if (c.checked) done++; });
+      const status = document.getElementById('checklistStatus');
+      if (done === checks.length) {
+        status.textContent = '✅ Đã kiểm tra đủ 3 / 3 bước — Giao dịch an toàn!';
+        status.className = 'text-center font-extrabold text-base text-emerald-700 pt-1';
+      } else {
+        status.textContent = `Tiến độ kiểm tra: ${done} / ${checks.length} bước`;
+        status.className = 'text-center font-extrabold text-base text-blue-900 pt-1';
+      }
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        alert('Trình duyệt này chưa hỗ trợ giọng đọc tự động.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'vi-VN';
+      utter.rate = 0.92;
+      const voices = window.speechSynthesis.getVoices();
+      const viVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('vi'));
+      if (viVoice) utter.voice = viVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeak() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    function speakSection(type) {
+      if (type === 'issue') {
+        speakText('Quy tắc ba đúng trước khi giao hàng: Một, không tin ảnh chụp màn hình. Hai, chỉ giao hàng khi điện thoại của mình đã báo cộng tiền. Ba, chụp lưu lịch sử giao dịch nếu khách báo đã trừ tiền mà mình chưa nhận được. Khi xử lý tại quầy: hãy mở trực tiếp lịch sử giao dịch, đối chiếu đúng tên người nhận, bốn số cuối tài khoản, số tiền và mã giao dịch. Nếu cần tra soát, gọi đúng số tổng đài in trên mặt sau thẻ ATM.');
+      } else if (type === 'qr') {
+        speakText('Cách tạo mã QR nhận tiền chuẩn: Bước một, mở ứng dụng ngân hàng chính chủ. Bước hai, chọn mục Mã QR của tôi hoặc Nhận tiền. Bước ba, tải ảnh về in rõ nét và ghi to họ tên chủ sạp bên dưới. Bước bốn, ép plastic hoặc bỏ khung mica cứng và kiểm tra mỗi sáng để tránh bị dán đè mã QR giả.');
+      } else {
+        speakText('Ba chiêu lừa đảo thường gặp ở chợ: Một, giả vờ chuyển nhầm tiền dư rồi xin lại tiền mặt. Hai, dán đè mã QR giả lên bảng quầy. Ba, gửi đường link giả mạo nhận hoàn tiền hoặc xác minh giao dịch. Cô bác tuyệt đối không bấm link lạ và không đọc mã OTP cho bất kỳ ai.');
+      }
+    }
+  </script>
+</body>
+</html>
